@@ -22,3 +22,9 @@ The official split is not evidence of temporal or cross-network generalization. 
 
 
 **Verification note:** Numerical results in prior project notes require independent rerun against the supplied dataset before being cited as verified findings.
+
+## Evaluation protocol and reporting
+
+The experiment compares a majority baseline, balanced logistic regression and balanced random forest. Preprocessing is fitted exclusively on training data. Before running, verify partition provenance against the original dataset distribution: local copies may have misleading filenames. Record row counts, class distributions, file hashes and library versions.
+
+Save the JSON output using `python evaluate.py TRAIN.csv TEST.csv > results.json`. Report precision, recall, F1, ROC-AUC, average precision and confusion matrices for all three models. Check exact feature overlap between partitions before interpreting generalization. No numerical findings are claimed until the experiment has been executed and reviewed.
